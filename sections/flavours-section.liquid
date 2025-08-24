@@ -1,0 +1,91 @@
+<div class="flavour-section" style="border-bottom:4px solid black">
+  <div class="section-title page-width">
+    <h2 style="color:{{ section.settings.title_color }}; font-family: 'Wosker Demo', sans-serif;">
+      {{ section.settings.main_title }}
+    </h2>
+  </div>
+
+  <div class="container" style="display:flex;flex-wrap:wrap;gap:32px">
+    {% for block in section.blocks %}
+      <div class="cardo" style="
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        justify-content:center;
+        border:4px solid black;
+        border-radius:20px;
+        background-color:{{ block.settings.bg_color }};
+        width:{{ section.settings.card_width }}px;
+        height:{{ section.settings.card_height }}px;">
+        
+        {% if block.settings.image %}
+          <img class="img" 
+               src="{{ block.settings.image | img_url: '300x' }}"
+               alt="{{ block.settings.title }}"
+               style="width:140px;height:140px;border-radius:12px;object-fit:contain;"
+                width="20"
+            height="20">
+        {% endif %}
+        
+        <div>
+          <h3 style="color:{{ block.settings.text_color }};">
+            {{ block.settings.title | upcase }}
+          </h3>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Featured Products",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title color",
+      "default": "#000000"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 60
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Products"
+    }
+  ]
+}
+{% endschema %}

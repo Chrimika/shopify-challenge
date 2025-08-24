@@ -1,0 +1,169 @@
+<div style="border-bottom:4px solid black;padding:100px 80px 100px 80px" class="color-{{ section.settings.color_scheme }} isolate gradient">
+  <div class="collection section-{{ section.id }}-padding{% if section.settings.full_width %} collection--full-width{% endif %}">
+
+    <!-- Main title -->
+    <div class="section-title page-width">
+      <h2 style="color:{{ section.settings.title_color }}; font-family: 'Wosker Demo', sans-serif;">
+        {{ section.settings.main_title }}
+      </h2>
+    </div>
+
+    <div class="container" style="display:flex;flex-wrap:wrap;gap:32px;justify-content:center;">
+      
+      <!-- Ligne du haut -->
+      <div class="up" style="display:flex;flex:1;justify-content:center;gap:32px;flex-wrap:wrap">
+        {% for block in section.blocks limit:2 %}
+          <a href="/collections/all#detail-product-page" style="text-decoration:none;">
+            <div class="cardo" style="display:flex;flex-direction:column;align-items:center;justify-content:center;border:4px solid black;border-radius:20px;background-color:{{ block.settings.bg_color }};">
+              {% if block.settings.image %}
+                <img class="img"
+                    src="{{ block.settings.image | img_url: '254x' }}"
+                    alt="{{ block.settings.title }}"
+                    loading="lazy"
+                    width="254"
+                    height="254"
+                    style="border-radius:12px;object-fit:cover;">
+              {% endif %}
+              <div>
+                <h3 style="color:{{ block.settings.text_color }};text-align:center;white-space:pre-line;">
+                  {{ block.settings.title | upcase }}
+                </h3>
+              </div>
+            </div>
+          </a>
+        {% endfor %}
+
+        {% for block in section.blocks offset:2 limit:2 %}
+          <a href="/collections/all#detail-product-page" style="text-decoration:none;">
+            <div class="cardo" style="display:flex;flex-direction:column;align-items:center;justify-content:center;border:4px solid black;border-radius:20px;background-color:{{ block.settings.bg_color }};">
+              {% if block.settings.image %}
+                <img class="img"
+                    src="{{ block.settings.image | img_url: '254x' }}"
+                    alt="{{ block.settings.title }}"
+                    loading="lazy"
+                    width="254"
+                    height="254"
+                    style="border-radius:12px;object-fit:cover;">
+              {% endif %}
+              <div>
+                <h3 style="color:{{ block.settings.text_color }};text-align:center;white-space:pre-line;">
+                  {{ block.settings.title | upcase }}
+                </h3>
+              </div>
+            </div>
+          </a>
+        {% endfor %}
+    </div>
+
+    </div>
+
+    <!-- Bouton CTA --> 
+    <div style="max-width:100%; margin:0 auto; text-align:center;display:flex;align-items:center;justify-content:center;margin-top:30px;">
+      <div class="founders-cta" style="cursor:pointer;width:250px;justify-content:center;align-items:center;display:flex;height:80px;background-color:black;border-radius:8px;margin-top:16px;border:1px solid black">
+        <div style="border:1px solid black;margin:-7px 0 0 7px;width:250px;height:80px;background-color:#019C45;border-radius:8px;display:flex;justify-content:center;align-items:center">
+          <p class="cta-button" style="font-family:'Wosker Demo', sans-serif;letter-spacing:2px;color:white;font-size:2rem">
+            {{ section.settings.cta_text }}
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Pick Your Flavour",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "main_title",
+      "label": "Main Title",
+      "default": "PICK YOUR FLAVOUR"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title color",
+      "default": "#000000"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "CTA Text",
+      "default": "BUILD YOUR BUNDLE"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "flavour_card",
+      "name": "Flavour Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title (use line breaks for 2 lines)"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text Color",
+          "default": "#000000"
+        },
+        {
+          "type": "color",
+          "id": "bg_color",
+          "label": "Background Color",
+          "default": "#FFFFFF"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Pick Your Flavour",
+      "blocks": [
+        { "type": "flavour_card" },
+        { "type": "flavour_card" },
+        { "type": "flavour_card" },
+        { "type": "flavour_card" }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+
+{% render 'why-cravy' %}
+
+{% render 'videos' %}
+
+{% render 'pub' %}
+
+{% render 'pub2' %}
+
+{% render 'testimonials' %}
+
+{%  render 'footer' %}
+
+
+

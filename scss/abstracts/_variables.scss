@@ -1,0 +1,26 @@
+// Couleurs globales
+:root {
+  //Couleur principale
+  --color-primary: #E56924;
+
+  // Couleurs secondaires
+  --color-secondary-yellow: ##F8F400;
+  --color-secondary-pink: #F8B3CF;
+  --color-secondary-green: #019C45;
+  --color-secondary-brown: #B48756;
+  --color-secondary-peach: #FBF3E4;
+  
+  //couleur des texts
+  --color-foreground: #2E2E2E;
+
+  //theme
+  --color-background: 255, 255, 255;
+}
+
+// Breakpoints
+$breakpoints: (
+  sm: 480px,
+  md: 768px,
+  lg: 1024px,
+  xl: 1200px
+);

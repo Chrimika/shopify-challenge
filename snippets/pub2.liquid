@@ -1,0 +1,147 @@
+<div class="founders-section" style="background-color:#F8B3CF; border-top:4px solid black;width:100%">
+  <div class="" style="display:flex;width:100%;justify-content:space-between">
+    <div class="founders-flex" style="width:100%">
+      <!-- Colonne de GAUCHE (Texte) -->
+      <div class="founders-content-col" style="flex:1;justify-content:center;align-items:center;display:flex;">
+        <div class="founders-header" style="flex:1;width:60%">
+          <p class="eyebrow" style="font-family:'Space Grotesk', sans-serif;font-weight:bold">FOUNDERS MRSG</p>
+          <h2 class="title"  style="
+                font-weight:900;
+                font-family:'Wosker Demo', sans-serif;
+                text-shadow: 
+                    0.5px 0 white,
+                    -0.5px 0 white,
+                    0 0.5px white,
+                    0 -0.5px white;
+                font-size:5rem;
+                ">MISS YOUR <br> CHILDHOOD CEREAL?</h2>
+        </div>
+        
+        <div class="founders-text" style="flex:1;width:60%">
+          <p class="intro" style="line-height: 1.4;font-size:2rem;font-family:'Space Grotesk', sans-serif;">
+            We loved cereal as kids. <br>
+            But let's be honest - it was mostly sugar in a bowl. <br>
+            Then we tried the healthy stuff. <br>
+            Tasted like sadness. <br>
+            So we made Crawles. <br>
+            All the taste, none of the junk. <br>
+            Childhood vibes. Adult nutrition.
+          </p>
+          <p class= "intro"style="font-size:2rem;font-weight:bold;font-family:'Space Grotesk', sans-serif;">
+            - ALEX, FOUNDER OF CRAVIES
+          </p>
+        </div>
+        
+        <div class="yo" style="width:60%">
+          <div class="founders-cta" style="border:1px solid black;width:200px;justify-content:center;align-items:center;display:flex;height:60px;background-color:black;border-radius:8px;margin-top:16px;border:1px solid black">
+            <div style="border:1px solid black;padding:0px auto;margin:-7px 0 0 7px;width:200px;height:60px;background-color:#019C45;border-radius:8px;display:flex;justify-content:center; align-items:center">
+                <p class="cta-button" style="font-family:'Wosker Demo', sans-serif;letter-spacing:2px;color:white">BUILD YOUR BUNDLE</p>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+      
+      <!-- Colonne de DROITE (Image) -->
+      <div class="founders-image-col" style="flex:1">
+        <img src="https://cdn.shopify.com/s/files/1/0639/6080/9559/files/Screenshot_from_2025-08-09_06-03-22.png?v=1754715820" width="20" height="20" alt="Alex, fondateur de Cravies" loading="lazy" class="founder-img">
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.founders-section {
+  padding: 80px 0;
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.founders-container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+  display:flex
+}
+
+.founders-flex {
+  display: flex;
+  flex-direction:row;
+}
+
+.founders-content-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.founders-image-col {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.founder-img {
+  width: 100%;
+  max-width: 800px;
+  height: auto;
+  max-height: 600px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+  .founders-flex {
+    flex-direction: column;
+  }
+  .founders-content-col,
+  .founders-image-col {
+    flex: 1 1 100%;
+  }
+  .yo{
+    width:100% !important;
+  }
+}
+
+@font-face {
+  font-family: 'Wosker Demo';
+  src: url('https://cdn.shopify.com/s/files/1/0639/6080/9559/files/Wosker_Demo.otf?v=1754923951') format('opentype');
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('https://cdn.shopify.com/s/files/1/0639/6080/9559/files/SpaceGrotesk-VariableFont_wght.ttf?v=1754924284') format('opentype');
+}
+
+@media (max-width: 768px) {
+  .founders-flex {
+    flex-direction: column-reverse; /* Texte en bas, image en haut */
+  }
+
+  .founders-header{
+    width:100% !important;
+    display:flex;
+    flex-direction:column;
+    align-items:center; 
+    justify-content:center;
+  } 
+
+  .founders-text{
+    width:100% !important
+  } 
+
+  .founders-content-col{
+  width:100% !important
+  },
+  .founders-image-col {
+    flex: 1 1 100%;
+  }
+  .title{
+    text-align:center
+  }
+  .intro{
+    text-align:center
+  }
+}
+
+</style>

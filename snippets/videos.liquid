@@ -1,0 +1,128 @@
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{{ 'template-collection.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  /* Main container */
+  .instagram-style-section {
+    background-color: #019C45;
+    padding: 40px 0;
+  }
+
+  /* Title styles */
+  .instagram-title {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  .instagram-title h2 {
+    font-size: 32px;
+    font-weight: 900;
+    font-family: 'Arial Black', sans-serif;
+    text-transform: uppercase;
+    color: white;
+    margin: 0;
+    letter-spacing: 1px;
+    line-height: 1.2;
+  }
+
+  /* Grid layout */
+  .instagram-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* Instagram post style */
+  .instagram-post {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+  }
+  .instagram-post img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Instagram username */
+  .instagram-username {
+    padding: 15px;
+    font-weight: 600;
+    font-size: 16px;
+    color: #fff;
+    background-color:#019C45;
+  }
+
+  @media (max-width: 749px) {
+    .instagram-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .instagram-title h2 {
+      font-size: 24px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="instagram-style-section" style="border-top:4px solid black;border-bottom:4px solid black">
+  <div class="instagram-title">
+    <h2 style="font-family:'Wosker Demo', sans-serif;font-size:5rem">SPOILER: THEY DIDN'T STOP AT ONE BOWL.</h2>
+  </div>
+
+  <div class="instagram-grid">
+    <!-- Post 1 -->
+    <div class="instagram-post">
+      <img src="https://cdn.shopify.com/s/files/1/0639/6080/9559/files/Screenshot_from_2025-08-09_04-52-45.png?v=1754711680" 
+           alt="Instagram post" 
+           loading="lazy"
+            width="20"
+          height="20">
+      <div class="instagram-username">@PSEUDO_INSTA</div>
+    </div>
+
+    <!-- Post 2 -->
+    <div class="instagram-post">
+      <img src="https://cdn.shopify.com/s/files/1/0639/6080/9559/files/Screenshot_from_2025-08-09_04-53-08.png?v=1754711677" 
+           alt="Instagram post" 
+           loading="lazy"
+          width="20"
+          height="20">
+      <div class="instagram-username">@PSEUDO_INSTA</div>
+    </div>
+
+    <!-- Post 3 -->
+    <div class="instagram-post">
+      <img src="https://cdn.shopify.com/s/files/1/0639/6080/9559/files/Screenshot_from_2025-08-09_04-53-36.png?v=1754711675" 
+           alt="Instagram post" 
+           loading="lazy"
+          width="20"
+          height="20">
+      <div class="instagram-username">@PSEUDO_INSTA</div>
+    </div>
+
+    <!-- Post 4 -->
+    <div class="instagram-post">
+      <img src="https://cdn.shopify.com/s/files/1/0639/6080/9559/files/Screenshot_from_2025-08-09_04-52-13.png?v=1754711674" 
+           alt="Instagram post" 
+           loading="lazy"
+          width="20"
+          height="20">
+      <div class="instagram-username">@PSEUDO_INSTA</div>
+    </div>
+  </div>
+</div>

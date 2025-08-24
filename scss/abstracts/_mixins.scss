@@ -1,0 +1,15 @@
+// Mobile-first responsive helper
+@mixin respond-to($size) {
+  @if map-has-key($breakpoints, $size) {
+    @media (min-width: map-get($breakpoints, $size)) {
+      @content;
+    }
+  }
+}
+
+// Centering helper
+@mixin center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

@@ -1,0 +1,317 @@
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{{ 'template-collection.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+
+    .product-grid {
+  display: flex; /* Met les enfants sur une seule ligne */
+  flex-wrap: nowrap; /* Empêche le retour à la ligne */
+  overflow-x: auto; /* Scroll horizontal */
+  overflow-y: hidden; /* Pas de scroll vertical */
+  scroll-snap-type: x mandatory; /* Snap horizontal */
+  -webkit-overflow-scrolling: touch; /* Scroll fluide sur mobile */
+  gap: 16px; /* Espace entre les éléments */
+  padding: 0 20px;
+  scroll-behavior: smooth;
+   scrollbar-width: none;
+   height:400px;
+   cursor:grab
+}
+
+/* Style pour les enfants */
+.product-grid > * {
+  flex: 0 0 auto; /* Chaque élément garde sa taille et ne se réduit pas */
+  scroll-snap-align: start; /* S'aligne bien au scroll */
+  width: 200px; /* Largeur fixe (modifiable) */
+}
+
+  .product-grid::-webkit-scrollbar {
+    display: none; /* cacher la scrollbar */
+  }
+
+  .product-grid .grid__item {
+    flex: 0 0 80%; /* largeur d’une carte en mobile */
+    scroll-snap-align: center;
+  }
+}
+
+@media (max-width: 990px) {
+  .header-container {
+    display: flex;
+    justify-content: space-between; /* logo à gauche, bouton à droite */
+    align-items: center; /* centrer verticalement */
+    width: 100%;
+    overflow-x: hidden; /* empêche le scroll horizontal */
+  }
+
+  /* Cache tout sauf logo et bouton menu */
+  .main-nav,
+  .desktop-content {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: flex;
+  }
+
+  .header-logo {
+    margin-left: 0;
+  }
+
+  .header-logo img {
+    width: 120px;
+    height: auto;
+  }
+}
+
+
+  /* Main title styles */
+  .section-title {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .section-title h2 {
+    font-size: 48px;
+    font-weight: 900;
+    font-family: 'Arial Black', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: white;
+    margin: 0;
+  }
+
+  /* Custom styles for the cards */
+  .custom-product-card {
+    height: 100%;
+  }
+  .custom-product-card .card__inner {
+    background-color: var(--card-bg-color);
+    padding: 20px;
+    border-radius: 12px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .custom-product-card .card__media {
+    background: transparent !important;
+    position: relative;
+    padding-bottom: 100%;
+    flex-grow: 1;
+  }
+  .custom-product-card .card__media img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .custom-product-card .card__information {
+    padding: 20px 0 0;
+    text-align: center;
+    margin-top: auto;
+    background-color: rgba(255,255,255,0.8);
+    border-radius: 8px;
+    margin: 15px;
+    position: relative;
+    z-index: 2;
+  }
+  .custom-product-card .card__heading {
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    color: #000;
+    letter-spacing: 1px;
+    padding: 0 10px;
+  }
+  .custom-product-card .price {
+    font-size: 22px;
+    font-weight: 700;
+    color: #000;
+  }
+
+  /* Specific card text colors */
+  .card-bg-orange .card__information {
+    background-color: rgba(255,255,255,0.9);
+  }
+  .card-bg-pink .card__information {
+    background-color: rgba(255,255,255,0.9);
+  }
+  .card-bg-green .card__information {
+    background-color: rgba(255,255,255,0.9);
+  }
+  .card-bg-yellow .card__information {
+    background-color: rgba(0,0,0,0.7);
+  }
+  .card-bg-yellow .card__heading,
+  .card-bg-yellow .price {
+    color: #fff !important;
+  }
+{%- endstyle -%}
+
+<div class="color-{{ section.settings.color_scheme }} isolate gradient">
+  <div style="background-color:#E56924;padding:100px 0px" class="collection section-{{ section.id }}-padding{% if section.settings.full_width %} collection--full-width{% endif %}">
+    
+    <!-- Main title -->
+    <div class="section-title page-width">
+      <h2 style="font-family:'Wosker Demo', sans-serif">SO WHY CRAVIES ?</h2>
+    </div>
+
+    <div class="page-width">
+      <ul class="grid product-grid grid--3-col-desktop grid--2-col-tablet-down">
+        <!-- Card 1 with orange background -->
+        
+
+        <!-- Card 2 with pink background -->
+        <li class="grid__item">
+          <div class="card-wrapper custom-product-card card-bg-pink" style="">
+            <div class="card card--standard card--media">
+              <div class="card__inner">
+                <div class="card__media">
+                  <div class="media media--transparent media--hover-effect">
+                    <img src="https://cdn.shopify.com/s/files/1/0639/6080/9559/files/Screenshot_from_2025-08-09_04-10-58.png?v=1754709122"
+                         alt="Cookies N'Cream"
+                         class="motion-reduce"
+                         loading="lazy"
+                         width="800"
+                         height="800"
+                        style="object-fit:fill"
+                    >
+                         
+                  </div>
+                </div>
+                <div class="card__information">
+                  <h3 class="card__heading h5">COOKIES<br>N'CREAM</h3>
+                  <div class="card-information">
+                    <span class="price">€4.99</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <!-- Card 3 with green background -->
+        <li class="grid__item">
+          <div class="card-wrapper custom-product-card card-bg-green" style="">
+            <div class="card card--standard card--media">
+              <div class="card__inner">
+                <div class="card__media">
+                  <div class="media media--transparent media--hover-effect">
+                    <img src="https://cdn.shopify.com/s/files/1/0639/6080/9559/files/Screenshot_from_2025-08-09_04-06-43.png?v=1754709120"
+                         alt="Peanut Crazy"
+                         class="motion-reduce"
+                         loading="lazy"
+                         width="800"
+                         height="800"
+                        style="object-fit:fill">
+                  </div>
+                </div>
+                <div style="height:20px" class="card__information">
+                  <h3 class="card__heading h5">PEANUT<br>CRAZY</h3>
+                  <div class="card-information">
+                    <span class="price">€4.99</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <!-- Card 4 with yellow background -->
+        <li class="grid__item">
+          <div class="card-wrapper custom-product-card card-bg-yellow" style="">
+            <div class="card card--standard card--media">
+              <div class="card__inner">
+                <div class="card__media">
+                  <div class="media media--transparent media--hover-effect">
+                    <img src="https://cdn.shopify.com/s/files/1/0639/6080/9559/files/Screenshot_from_2025-08-09_04-11-26.png?v=1754709121"
+                         alt="Choco Boom"
+                         class="motion-reduce"
+                         loading="lazy"
+                         width="800"
+                         height="800"
+                        style="object-fit:fill">
+                  </div>
+                </div>
+                <div class="card__information">
+                  <h3 class="card__heading h5">CHOCO<br>BOOM</h3>
+                  <div class="card-information">
+                    <span class="price">€4.99</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div style="max-width:100%; margin:0 auto; text-align:center;display:flex;align-items:center;justify-content:center;margin-top:30px">
+     <div class="founders-cta" style=" cursor:pointer;width:250px;justify-content:center;align-items:center;display:flex;height:80px;background-color:black;border-radius:8px;margin-top:16px;border:1px solid black">
+            <div style="border:1px solid black;padding:0px auto;margin:-7px 0 0 7px;width:250px;height:80px;background-color:#019C45;border-radius:8px;display:flex;justify-content:center; align-items:center">
+                <p class="cta-button" style="font-family:'Wosker Demo', sans-serif;letter-spacing:2px;color:white;font-size:2rem">BUILD YOUR BUNDLE</p>
+            </div>
+          </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const slider = document.querySelector('.product-grid');
+let isDown = false;
+let startX;
+let scrollLeft;
+
+slider.addEventListener('mousedown', (e) => {
+  isDown = true;
+  slider.classList.add('active');
+  startX = e.pageX - slider.offsetLeft;
+  scrollLeft = slider.scrollLeft;
+});
+slider.addEventListener('mouseleave', () => {
+  isDown = false;
+});
+slider.addEventListener('mouseup', () => {
+  isDown = false;
+});
+slider.addEventListener('mousemove', (e) => {
+  if (!isDown) return;
+  e.preventDefault();
+  const x = e.pageX - slider.offsetLeft;
+  const walk = (x - startX) * 1.5; // vitesse de défilement
+  slider.scrollLeft = scrollLeft - walk;
+});
+
+// Mobile support
+slider.addEventListener('touchstart', (e) => {
+  isDown = true;
+  startX = e.touches[0].pageX - slider.offsetLeft;
+  scrollLeft = slider.scrollLeft;
+});
+slider.addEventListener('touchend', () => {
+  isDown = false;
+});
+slider.addEventListener('touchmove', (e) => {
+  if (!isDown) return;
+  const x = e.touches[0].pageX - slider.offsetLeft;
+  const walk = (x - startX) * 1.5;
+  slider.scrollLeft = scrollLeft - walk;
+});
+</script>

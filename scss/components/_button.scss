@@ -1,0 +1,28 @@
+.founders-cta {
+  width: 200px;
+  height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: black;        /* couche externe */
+  border: 1px solid black;
+  border-radius: 8px;
+  margin-top: 16px;
+}
+
+.founders-inner {
+  width: 200px;
+  height: 60px;
+  background-color: #019C45;      /* couche interne */
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: -7px 0 0 7px;           /* le décalage qui donne l’effet */
+}
+
+.cta-button {
+  font-family: 'Wosker Demo', sans-serif;
+  letter-spacing: 2px;
+  color: white;
+}

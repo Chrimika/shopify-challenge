@@ -1,0 +1,78 @@
+<header class="simple-header">
+  <div class="simple-header__container">
+    <!-- Logo -->
+    <a href="{{ routes.root_url }}" class="simple-header__logo">
+      <img src="https://cdn.shopify.com/s/files/1/0639/6080/9559/files/Screenshot_from_2025-08-07_18-46-26.png?v=1754588967" alt="{{ shop.name | escape }}" width="120" height="40">
+    </a>
+
+    <!-- Navigation -->
+    <nav class="simple-header__nav">
+      {% for link in linklists.main-menu.links %}
+        <a href="{{ link.url }}" class="simple-header__nav-link{% if link.active %} active{% endif %}">
+          {{ link.title }}
+        </a>
+      {% endfor %}
+    </nav>
+
+    <!-- Actions (boutons, icônes, etc.) -->
+    <div class="simple-header__actions">
+     
+      {% render 'button', text: " <img src='https://cdn.shopify.com/s/files/1/0639/6080/9559/files/Screenshot_from_2025-08-24_08-30-54-removebg-preview.png?v=1756020731' alt='Search' width='24' height='22'>", size: 'small', color: 'orange' %}
+      {% render 'button', text: 'menu', size: 'small', color: 'green' %}
+    </div>
+  </div>
+</header>
+
+<style>
+.simple-header {
+  width: 100%;
+  background: var(--color-secondary-yellow);
+  padding: 12px 24px;
+  
+}
+.simple-header__container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+  
+}
+.simple-header__logo img {
+  height: 40px;
+  width: 193px;
+  display: block;
+  margin-top:8px
+}
+.simple-header__nav {
+  display: none;
+  gap: 2rem;
+}
+.simple-header__nav-link {
+  color: #222;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1rem;
+  transition: color 0.2s;
+}
+.simple-header__nav-link.active,
+.simple-header__nav-link:hover {
+  color: #019C45;
+}
+.simple-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+@media (min-width: 900px) {
+  .simple-header__container {
+    flex-direction: row;
+    align-items: center;
+    gap: 2rem;
+  }
+  .simple-header__nav {
+    display: flex;
+    gap: 2rem;
+  }
+}
+</style>
